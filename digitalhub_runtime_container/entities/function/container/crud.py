@@ -92,7 +92,7 @@ def new_function_container(
     if code is not None and code_src is not None:
         raise ValueError("Only one of 'code' or 'code_src' can be provided.")
 
-    return new_function(
+    function = new_function(
         project=project,
         name=name,
         kind=EntityKinds.FUNCTION_CONTAINER.value,
@@ -110,3 +110,4 @@ def new_function_container(
         handler=handler,
         lang=lang,
     )
+    return typing.cast("FunctionContainer", function)

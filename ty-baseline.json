@@ -1,14 +1,6 @@
 {
   "version": 0,
   "files": {
-    "digitalhub_runtime_container/entities/function/container/crud.py": [
-      {
-        "rule": "invalid-explicit-return",
-        "startColumn": 11,
-        "endColumn": 5,
-        "lineCount": 18
-      }
-    ],
     "digitalhub_runtime_container/entities/function/container/entity.py": [
       {
         "rule": "incompatible-mutable-override",
