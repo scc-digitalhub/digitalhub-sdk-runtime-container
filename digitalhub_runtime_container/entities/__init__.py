@@ -23,7 +23,7 @@ from digitalhub_runtime_container.entities._commons.enums import Actions, Entity
 from digitalhub_runtime_container.entities.function.container.crud import new_function_container
 from digitalhub_runtime_container.entities.function.container.entity import FunctionContainer
 from digitalhub_runtime_container.entities.function.container.spec import FunctionSpecContainer
-from digitalhub_runtime_container.entities.run._base.status import RunStatusContainerRun
+from digitalhub_runtime_container.entities.run._base.status import RunStatusContainerRun, RunStatusContainerRunBuild
 from digitalhub_runtime_container.entities.run.build.spec import RunSpecContainerRunBuild
 from digitalhub_runtime_container.entities.run.job.spec import RunSpecContainerRunJob
 from digitalhub_runtime_container.entities.run.serve.spec import RunSpecContainerRunServe
@@ -52,7 +52,7 @@ container = ExecFamily(
                 EntityKinds.RUN_CONTAINER_BUILD,
                 BuildRun,
                 RunSpecContainerRunBuild,
-                RunStatusContainerRun,
+                RunStatusContainerRunBuild,
                 base=RunBuilder,
             ),
         ),

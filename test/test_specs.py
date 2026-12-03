@@ -104,3 +104,10 @@ def test_container_run_specs_merge_only_action_fields():
         {"function": "function", "task": "task", "instructions": ["legacy build instruction"]}
     )
     assert legacy.to_dict()["instructions"] == ["legacy build instruction"]
+
+
+@pytest.mark.parametrize("kind", [EntityKinds.RUN_CONTAINER_BUILD])
+def test_build_run_status_declares_what_core_writes_after_the_build(kind) -> None:
+    status_cls = registry.get_entity_builder(kind.value).ENTITY_STATUS_CLASS
+
+    assert {"outputs", "build"} <= set(status_cls.model_fields)

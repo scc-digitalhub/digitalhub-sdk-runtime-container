@@ -14,3 +14,9 @@ class RunStatusContainerRun(RunStatus):
 
     service: dict | None = None
     outputs: dict | None = None
+
+
+class RunStatusContainerRunBuild(RunStatusContainerRun):
+    """RunStatusContainerRunBuild status."""
+
+    build: dict | None = None
