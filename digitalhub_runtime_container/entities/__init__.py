@@ -4,23 +4,17 @@
 
 from digitalhub.plugins import (
     Action,
-    BuilderDef,
     BuildRun,
-    CrudPlugin,
     ExecFamily,
     ExecutableActions,
-    FunctionBuilder,
-    Run,
-    RunBuilder,
+    FunctionDef,
+    RunDef,
     ServeRun,
     SourceBuilderMixin,
-    Status,
-    Task,
-    TaskBuilder,
+    TaskDef,
 )
 
 from digitalhub_runtime_container.entities._commons.enums import Actions, EntityKinds
-from digitalhub_runtime_container.entities.function.container.crud import new_function_container
 from digitalhub_runtime_container.entities.function.container.entity import FunctionContainer
 from digitalhub_runtime_container.entities.function.container.spec import FunctionSpecContainer
 from digitalhub_runtime_container.entities.run._base.status import RunStatusContainerRun, RunStatusContainerRunBuild
@@ -32,44 +26,27 @@ from digitalhub_runtime_container.entities.task.job.spec import TaskSpecContaine
 from digitalhub_runtime_container.entities.task.serve.spec import TaskSpecContainerServe
 
 container = ExecFamily(
-    executable=BuilderDef(
-        EntityKinds.FUNCTION_CONTAINER,
-        FunctionContainer,
-        FunctionSpecContainer,
-        Status,
-        base=FunctionBuilder,
-        mixins=(SourceBuilderMixin,),
-        shortcuts=(CrudPlugin(new_function_container),),
+    executable=FunctionDef(
+        EntityKinds.FUNCTION_CONTAINER, FunctionSpecContainer, entity=FunctionContainer, mixins=(SourceBuilderMixin,)
     ),
     actions={
         ExecutableActions.BUILD: Action(
-            task=BuilderDef(EntityKinds.TASK_CONTAINER_BUILD, Task, TaskSpecContainerBuild, Status, base=TaskBuilder),
-            run=BuilderDef(
+            task=TaskDef(EntityKinds.TASK_CONTAINER_BUILD, TaskSpecContainerBuild),
+            run=RunDef(
                 EntityKinds.RUN_CONTAINER_BUILD,
-                BuildRun,
                 RunSpecContainerRunBuild,
-                RunStatusContainerRunBuild,
-                base=RunBuilder,
+                entity=BuildRun,
+                status=RunStatusContainerRunBuild,
             ),
         ),
         Actions.JOB: Action(
-            task=BuilderDef(EntityKinds.TASK_CONTAINER_JOB, Task, TaskSpecContainerJob, Status, base=TaskBuilder),
-            run=BuilderDef(
-                EntityKinds.RUN_CONTAINER_JOB,
-                Run,
-                RunSpecContainerRunJob,
-                RunStatusContainerRun,
-                base=RunBuilder,
-            ),
+            task=TaskDef(EntityKinds.TASK_CONTAINER_JOB, TaskSpecContainerJob),
+            run=RunDef(EntityKinds.RUN_CONTAINER_JOB, RunSpecContainerRunJob, status=RunStatusContainerRun),
         ),
         ExecutableActions.SERVE: Action(
-            task=BuilderDef(EntityKinds.TASK_CONTAINER_SERVE, Task, TaskSpecContainerServe, Status, base=TaskBuilder),
-            run=BuilderDef(
-                EntityKinds.RUN_CONTAINER_SERVE,
-                ServeRun,
-                RunSpecContainerRunServe,
-                RunStatusContainerRun,
-                base=RunBuilder,
+            task=TaskDef(EntityKinds.TASK_CONTAINER_SERVE, TaskSpecContainerServe),
+            run=RunDef(
+                EntityKinds.RUN_CONTAINER_SERVE, RunSpecContainerRunServe, entity=ServeRun, status=RunStatusContainerRun
             ),
         ),
     },

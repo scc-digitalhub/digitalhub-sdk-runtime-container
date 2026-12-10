@@ -13,16 +13,7 @@ class FunctionSpecContainer(Spec):
     """Function specification for container functions."""
 
     image: str | None = None
-    """Name of the function's container image."""
-
     base_image: str | None = None
-    """Base image used to build the function image."""
-
     image_pull_policy: CorePullPolicy | None = None
-    """Function's container image pull policy."""
-
     command: str | None = None
-    """Command to run inside the container."""
-
     source: ContainerSourceCode | None = None
-    """Source code parameters."""
