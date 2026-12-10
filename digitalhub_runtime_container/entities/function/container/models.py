@@ -13,4 +13,3 @@ class ContainerSourceCode(HandlerSourceCode):
     """Source code model for container functions."""
 
     REQUIRE_SOURCE: ClassVar[bool] = False
-    REQUIRE_HANDLER: ClassVar[bool] = False

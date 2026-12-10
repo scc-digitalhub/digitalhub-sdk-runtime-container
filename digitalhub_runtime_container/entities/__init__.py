@@ -31,10 +31,6 @@ from digitalhub_runtime_container.entities.task.build.spec import TaskSpecContai
 from digitalhub_runtime_container.entities.task.job.spec import TaskSpecContainerJob
 from digitalhub_runtime_container.entities.task.serve.spec import TaskSpecContainerServe
 
-# Imported on first use: the entities register even when the runtime cannot be
-# imported, and the import error is reported when a run executes locally.
-RUNTIME_CONTAINER_BUILDER = "digitalhub_runtime_container.runtimes.builder:RuntimeContainerBuilder"
-
 container = ExecFamily(
     executable=BuilderDef(
         EntityKinds.FUNCTION_CONTAINER,
@@ -77,7 +73,6 @@ container = ExecFamily(
             ),
         ),
     },
-    runtime_builder=RUNTIME_CONTAINER_BUILDER,
 )
 
 entity_plugins = (*container.plugins(),)
