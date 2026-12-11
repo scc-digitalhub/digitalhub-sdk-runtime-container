@@ -14,7 +14,7 @@ from digitalhub.plugins import (
     TaskDef,
 )
 
-from digitalhub_runtime_container.entities._commons.enums import Actions, EntityKinds
+from digitalhub_runtime_container.entities._commons.enums import EntityKinds
 from digitalhub_runtime_container.entities.function.container.entity import FunctionContainer
 from digitalhub_runtime_container.entities.function.container.spec import FunctionSpecContainer
 from digitalhub_runtime_container.entities.run._base.status import RunStatusContainerRun, RunStatusContainerRunBuild
@@ -39,7 +39,7 @@ container = ExecFamily(
                 status=RunStatusContainerRunBuild,
             ),
         ),
-        Actions.JOB: Action(
+        ExecutableActions.JOB: Action(
             task=TaskDef(EntityKinds.TASK_CONTAINER_JOB, TaskSpecContainerJob),
             run=RunDef(EntityKinds.RUN_CONTAINER_JOB, RunSpecContainerRunJob, status=RunStatusContainerRun),
         ),

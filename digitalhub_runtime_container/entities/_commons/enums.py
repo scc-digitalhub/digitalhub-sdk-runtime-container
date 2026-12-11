@@ -19,11 +19,3 @@ class EntityKinds(Enum):
     RUN_CONTAINER_BUILD = "container+build:run"
     RUN_CONTAINER_JOB = "container+job:run"
     RUN_CONTAINER_SERVE = "container+serve:run"
-
-
-class Actions(Enum):
-    """
-    Task actions.
-    """
-
-    JOB = "job"
