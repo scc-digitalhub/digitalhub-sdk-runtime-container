@@ -4,10 +4,14 @@
 
 from __future__ import annotations
 
-from digitalhub.plugins import ExecutableBuildMixin, Function, SourceEntityMixin
-from digitalhub.utils.exceptions import EntityError
-from digitalhub.utils.file_utils import eval_zip_type
-from digitalhub.utils.generic_utils import read_source
+from digitalhub.plugins import (
+    EntityError,
+    ExecutableBuildMixin,
+    Function,
+    SourceEntityMixin,
+    eval_zip_type,
+    read_source,
+)
 
 from digitalhub_runtime_container.entities.function.container.spec import FunctionSpecContainer
 
